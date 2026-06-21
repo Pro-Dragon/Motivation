@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RISE — No Second Life. No Second Chance.</title>
+<meta name="description" content="A daily dose of discipline. One quote, one moment of clarity, every time you open the page.">
+<meta name="theme-color" content="#050505">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ AMBIENT BACKGROUND LAYERS ============ -->
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <div class="beams" aria-hidden="true">
+    <span class="beam beam-1"></span>
+    <span class="beam beam-2"></span>
+    <span class="beam beam-3"></span>
+  </div>
+
+  <div class="fog" aria-hidden="true">
+    <span class="fog-blob fog-1"></span>
+    <span class="fog-blob fog-2"></span>
+  </div>
+
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <!-- ============ APP ============ -->
+  <div class="app">
+
+    <header class="hud">
+      <div class="hud-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+            <path d="M12 2L13.8 9.2L21 11L13.8 12.8L12 20L10.2 12.8L3 11L10.2 9.2L12 2Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <h1 class="brand-name">RISE</h1>
+      </div>
+
+      <div class="hud-readout">
+        <div class="hud-stat">
+          <span class="hud-label">Local&nbsp;Time</span>
+          <span class="hud-value" id="clock">00:00:00</span>
+        </div>
+        <span class="hud-divider" aria-hidden="true"></span>
+        <div class="hud-stat">
+          <span class="hud-label">Time&nbsp;Focused</span>
+          <span class="hud-value" id="sessionTimer">00:00:00</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="stage">
+      <p class="eyebrow" id="eyebrow">Daily Dose of Discipline</p>
+
+      <blockquote class="quote" id="quoteText" aria-live="polite"></blockquote>
+
+      <p class="author" id="quoteAuthor">— Unknown</p>
+
+      <div class="actions">
+        <button class="btn-primary" id="nextBtn" type="button">
+          <span class="btn-glow" aria-hidden="true"></span>
+          <span class="btn-label">Next&nbsp;Quote</span>
+          <span class="btn-key" aria-hidden="true">SPACE</span>
+        </button>
+
+        <div class="toolbar" role="group" aria-label="Quote actions">
+          <button class="icon-btn" id="favBtn" type="button" aria-pressed="false" aria-label="Favorite this quote" title="Favorite">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M12 20.5s-7.5-4.6-10-9.4C0.3 7.6 2 4 5.6 4 8 4 10 5.4 12 8c2-2.6 4-4 6.4-4 3.6 0 5.3 3.6 3.6 7.1-2.5 4.8-10 9.4-10 9.4Z"/>
+            </svg>
+          </button>
+          <button class="icon-btn" id="copyBtn" type="button" aria-label="Copy quote" title="Copy">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/>
+              <path d="M5.5 15.5h-1A2 2 0 0 1 2.5 13.5v-9A2 2 0 0 1 4.5 2.5h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+          </button>
+          <button class="icon-btn" id="shareBtn" type="button" aria-label="Share quote" title="Share">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="18" cy="5" r="2.6"/>
+              <circle cx="6" cy="12" r="2.6"/>
+              <circle cx="18" cy="19" r="2.6"/>
+              <path d="M8.3 10.7l7.4-4.4M8.3 13.3l7.4 4.4"/>
+            </svg>
+          </button>
+          <button class="icon-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="Toggle ambient sound" title="Sound">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M4 9.5v5h3.5L13 19V5L7.5 9.5H4Z" stroke-linejoin="round"/>
+              <path id="soundWave" d="M16.2 8.8a5 5 0 0 1 0 6.4" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <p class="counter" id="counter">Quotes Absorbed · 000</p>
+    </main>
+
+    <footer class="site-footer">
+      <span class="footer-rule" aria-hidden="true"></span>
+      <p class="footer-line">No&nbsp;Second&nbsp;Life.&nbsp;No&nbsp;Second&nbsp;Chance.</p>
+    </footer>
+
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="quotes.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
